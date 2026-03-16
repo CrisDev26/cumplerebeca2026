@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+<canvas id=c></canvas>
+
+<img src="img/gojo.gif" alt="Gojo" class="gif-bailelissa">
+<img src="img/gojo.gif" alt="Gojo" class="gif-perro">
+<div class="tarjeta-rebeca" id="tarjeta-rebeca" role="button" tabindex="0" aria-label="Tarjeta de Rebeca">
+  <div class="tarjeta-rebeca-inner">
+    <div class="tarjeta-cara tarjeta-frente">
+      <img src="img/rebeca.jpg" alt="Foto" class="foto-principal">
+    </div>
+    <div class="tarjeta-cara tarjeta-reverso">Feliz cumpleaños a la más hermosa</div>
+  </div>
+</div>
+<img src="img/toji.gif" alt="Toji" class="gif-otaku">
+<img src="img/toji.gif" alt="Toji" class="gif-toji-derecha">
+
+<audio id="bg-music" loop preload="auto" autoplay>
+  <source src="queremos que partan la torta CANCION ORIGINAL [9mvafdRjyAo].mp3" type="audio/mpeg">
+</audio>
+
+<script src="app.js"></script>
+<script>
+window.addEventListener('load', function() {
+  const audio = document.getElementById('bg-music');
+  const tarjeta = document.getElementById('tarjeta-rebeca');
+  let started = false;
+
+  function startMusic() {
+    if (started) return;
+    audio.play().then(function() {
+      started = true;
+    }).catch(function() {});
+  }
+
+  audio.volume = 0.35;
+
+  // Intento de autoplay al cargar.
+  startMusic();
+
+  // Si el navegador bloquea autoplay, inicia en la primera interacción.
+  document.addEventListener('click', startMusic, { once: true });
+  document.addEventListener('touchstart', startMusic, { once: true });
+  document.addEventListener('keydown', startMusic, { once: true });
+
+  tarjeta.addEventListener('click', function() {
+    tarjeta.classList.toggle('volteada');
+  });
+
+  tarjeta.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      tarjeta.classList.toggle('volteada');
+    }
+  });
+});
+</script>
+</body>
+</html>
